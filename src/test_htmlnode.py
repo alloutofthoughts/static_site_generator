@@ -4,12 +4,8 @@ from htmlnode import HTMLNode
 
 class TestHTMLNode(unittest.TestCase):
     def test_eq(self):
-        node = HTMLNode(tag = "h1", value = "This is a header", 
-                        children = None, props = {"h1": "This is a header", 
-                                                  "p": "This is a test"})
-        node2 = HTMLNode(tag = "h1", value = "This is a header", 
-                        children = None, props = {"h1": "This is a header", 
-                                                  "p": "This is a test"})
+        node = HTMLNode(tag = "h1", value = "This is a header", children = None, props = {"h1": "This is a header", "p": "This is a test"})
+        node2 = HTMLNode(tag = "h1", value = "This is a header", children = None, props = {"h1": "This is a header", "p": "This is a test"})
         self.assertEqual(node, node2)
 
     def test_noteq_props(self):
