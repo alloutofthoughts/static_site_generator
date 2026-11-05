@@ -1,5 +1,6 @@
 import unittest
 from textnode import TextNode, TextType, text_node_to_html_node
+from split_delimiter import split_nodes_delimiter
 
 
 class TestTextNode(unittest.TestCase):
@@ -70,6 +71,37 @@ class TestTextNode(unittest.TestCase):
         node = TextNode("This is a code text node", "this is not a TextType")
         with self.assertRaises(Exception):
             text_node_to_html_node(node)
+
+    def test_split_nodes_delimiter_code(self):
+        old_nodes: list[TextNode] = [TextNode("This is text with a `code block` word", TextType.TEXT)]
+        new_nodes: list[TextNode] = split_nodes_delimiter(old_nodes, "`", TextType.CODE)
+        self.assertEqual(new_nodes, [TextNode("This is text with a ", TextType.TEXT), 
+                                     TextNode("code block", TextType.CODE), 
+                                     TextNode(" word", TextType.TEXT)])
+
+    def test_split_nodes_delimiter_italic(self):
+        old_nodes: list[TextNode] = [TextNode("This is text with a _italic word_", TextType.TEXT)]
+        new_nodes: list[TextNode] = split_nodes_delimiter(old_nodes, "_", TextType.ITALIC)
+        self.assertEqual(new_nodes, [TextNode("This is text with a ", TextType.TEXT), 
+                                     TextNode("italic word", TextType.ITALIC)])
+
+    def test_split_nodes_delimiter_more_nodes(self):
+        old_nodes: list[TextNode] = [TextNode("This is text with a _italic word_", TextType.TEXT),
+                                     TextNode("_This_ is text with a italic word", TextType.TEXT),
+                                     TextNode("This is **text with** a bold word", TextType.TEXT),
+                                     TextNode("`This is code text with no italic word`", TextType.CODE)]
+        new_nodes: list[TextNode] = split_nodes_delimiter(old_nodes, "_", TextType.ITALIC)
+        self.assertEqual(new_nodes, [TextNode("This is text with a ", TextType.TEXT), 
+                                     TextNode("italic word", TextType.ITALIC),
+                                     TextNode("This", TextType.ITALIC),
+                                     TextNode(" is text with a italic word", TextType.TEXT),
+                                     TextNode("This is **text with** a bold word", TextType.TEXT),
+                                     TextNode("`This is code text with no italic word`", TextType.CODE)])
+
+    def test_split_nodes_delimiter_exception(self):
+            old_nodes: list[TextNode] = [TextNode("This_ is text with a _italic word_", TextType.TEXT)]
+            with self.assertRaises(Exception):
+                split_nodes_delimiter(old_nodes, "_", TextType.ITALIC)
 
 
 if __name__ == "__main__":
