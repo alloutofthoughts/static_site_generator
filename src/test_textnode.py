@@ -1,6 +1,7 @@
 import unittest
 from textnode import TextNode, TextType, text_node_to_html_node
 from split_delimiter import split_nodes_delimiter
+from extract_images_links import extract_markdown_links, extract_markdown_images
 
 
 class TestTextNode(unittest.TestCase):
@@ -103,6 +104,11 @@ class TestTextNode(unittest.TestCase):
             with self.assertRaises(Exception):
                 split_nodes_delimiter(old_nodes, "_", TextType.ITALIC)
 
+    def test_extract_markdown_images(self):
+        matches = extract_markdown_images(
+        "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and ![obi wan](https://i.imgur.com/fJRm4Vk.jpeg)"
+    )
+        self.assertListEqual([("rick roll", "https://i.imgur.com/aKaOqIh.gif"), ("obi wan", "https://i.imgur.com/fJRm4Vk.jpeg")], matches)
 
 if __name__ == "__main__":
     unittest.main()
