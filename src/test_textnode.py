@@ -217,6 +217,13 @@ class TestTextNode(unittest.TestCase):
             ],
             new_nodes,
         )
+    
+    def test_split_nodes_delimiter_exception(self):
+        node = " "
+        node2 = 1234324
+        with self.assertRaises(Exception):
+            text_to_textnodes(node)
+            text_to_textnodes(node2)        
 
 if __name__ == "__main__":
     unittest.main()
