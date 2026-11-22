@@ -1,6 +1,5 @@
 import unittest
-from markdown_to_blocks import markdown_to_blocks
-from BlockType import BlockType, block_to_block_type
+from BlockType import BlockType, block_to_block_type, markdown_to_blocks
 
 class TestTextNode(unittest.TestCase):
     def test_markdown_to_blocks(self):

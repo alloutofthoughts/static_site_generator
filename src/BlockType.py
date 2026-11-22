@@ -1,5 +1,6 @@
 from enum import Enum
 import re
+from htmlnode import HTMLNode
 
 class BlockType(Enum):
     PARAGRAPH = "paragraph"
@@ -8,6 +9,21 @@ class BlockType(Enum):
     QUOTE = "quote"
     UNORDERED_LIST = "unordered_list"
     ORDERED_LIST = "ordered_list"
+
+def markdown_to_blocks(markdown: str) -> list[str]:
+
+    raw_blocks: list = markdown.split("\n\n")
+    clean_blocks: list = []
+
+    for block in raw_blocks:
+        stripped = block.strip()
+        clean = stripped.strip("\n")
+        if not clean.strip():
+            continue
+        else:
+            clean_blocks.append(clean)
+
+    return clean_blocks
 
 def block_to_block_type(block: str) -> BlockType:
     if block == "" or block == None:
@@ -53,3 +69,6 @@ def ordered_list_checker(block: str) -> bool:
             return False
         counter += 1
     return True
+
+def markdown_to_html_node(markdown: str) -> HTMLNode:
+    
