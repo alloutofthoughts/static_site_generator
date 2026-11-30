@@ -1,14 +1,14 @@
 from textnode import TextNode, TextType
 from htmlnode import HTMLNode
+from copy_static import copy_static
 
 def main():
-    node = TextNode(text = "This is some anchor text", text_type = TextType.LINK, url = "https://www.boot.dev")
-    print(node)
-    htmlnode = HTMLNode(tag = "h1", value = "This is a header", 
-                        children = None, props = {"h1": "This is a header", 
-                                                  "p": "This is a test"})
-    print(htmlnode)
-    print(htmlnode.props_to_html())
-    
+
+	src: str = "./static"
+	dst: str = "./public"
+
+	copy_static(src, dst)
+	print(f"Success: all items from {src} copied to {dst}")
+
 if __name__ == "__main__":
-    main()
+	main()
