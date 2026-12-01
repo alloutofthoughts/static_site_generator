@@ -42,6 +42,7 @@ class LeafNode(HTMLNode):
 
     def to_html(self) -> str:
         if self.value is None:
+            print(self.tag, repr(self.value), self.props)
             raise ValueError("Invalid LeafNode: no value")
         if self.tag is None:
             return self.value
