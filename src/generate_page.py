@@ -27,8 +27,7 @@ def generate_page(from_path: str | Path, template_path: str, dest_path: str | Pa
 	return
 
 def generate_pages_recursive(dir_path_content, template_path, dest_dir_path) -> None:
-	print("Start recursive page generation")
-	
+		
 	src_dir_path = Path(dir_path_content)
 	dst_dir_path = Path(dest_dir_path)
 	dir_path_content_list: list[str] = os.listdir(dir_path_content)
